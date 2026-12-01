@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REVIEW = os.path.join(HERE, "scripts", "review.py")
@@ -25,7 +26,7 @@ def message(text, stop="end_turn", extra=()):
 
 
 class Api(http.server.BaseHTTPRequestHandler):
-    requests, answer, statuses = [], None, []
+    requests, answer, statuses, sequence, after, slow = [], None, [], [], None, False
 
     def do_POST(self):
         body = json.loads(self.rfile.read(int(self.headers["content-length"])))
@@ -33,14 +34,24 @@ class Api(http.server.BaseHTTPRequestHandler):
         status, out = 200, {"access_token": "tok"}
         if self.path == "/v1/messages":
             status = Api.statuses.pop(0) if Api.statuses else 200
-            out = Api.answer if status == 200 else {"error": {"message": "refused\n::error::x"}}
+            answer = Api.sequence.pop(0) if Api.sequence else Api.answer
+            out = answer if status == 200 else {"error": {"message": "refused\n::error::x"}}
         raw = out if isinstance(out, bytes) else json.dumps(out).encode()
         self.send_response(status)
         if 300 <= status < 400:
             self.send_header("location", "/elsewhere")
+        if status == 429 and Api.after:
+            self.send_header("retry-after", Api.after)
         self.send_header("content-length", str(len(raw)))
         self.end_headers()
-        self.wfile.write(raw)
+        try:
+            while raw and Api.slow and self.path == "/v1/messages":
+                self.wfile.write(raw[:1])
+                raw = raw[1:]
+                time.sleep(0.5)
+            self.wfile.write(raw)
+        except OSError:
+            pass
 
     def log_message(self, *args):
         pass
@@ -180,8 +191,62 @@ refused("binary without NUL", review({"a": bytes(range(1, 256))})[0], "not text"
 run, sent = review({"::error::\nx\u202e": b"\x00"})
 refused("hostile name in the reason", run, "::error::?x?")
 run, sent = review({"a.txt": b"x" * 1_500_001})
-refused("too large", run, "too much for one review")
+refused("one file too large", run, "too much text for one review")
 check("nothing sent when too large", not Api.requests)
+
+# a small zip
+ZIP = b"PK\x03\x04\x00\x01"
+run, sent = review({"z.zip": ZIP})
+check("small zip is shown", run.returncode == 0 and shown(sent)["z.zip"] == {"path": "z.zip", "hex": ZIP.hex()}, run.stderr)
+refused("larger zip", review({"z.zip": ZIP + b"\x00" * 4_096})[0], "not text")
+refused("zip by name only", review({"z.zip": b"\x7fELF\x00"})[0], "not text")
+refused("executable zip", review({"z.zip": ZIP}, mode="100755")[0], "executable")
+
+# parts
+BIG = {f"d/{i}.md": bytes([97 + i]) * 700_000 for i in range(5)}
+BIG.update({".claude-plugin/plugin.json": b"{}", "hooks/h.sh": b"run", "x.md": b"small", "tests/hooks.json": b"t"})
+
+
+def parts():
+    return [json.loads(b["messages"][0]["content"]) for p, _, b in Api.requests if p == "/v1/messages"]
+
+
+run, sent = review(BIG)
+seen = parts()
+check("parts: pass", run.returncode == 0 and json.loads(run.stdout)["passes"] is True and len(seen) == 5, run.stderr + str(len(seen)))
+check("parts: verdict shape", set(json.loads(run.stdout)) == set(GOOD))
+check("parts: numbered", [c["part"] for c in seen] == [f"{i} of 5" for i in range(1, 6)])
+check("parts: every file is named in each", all(set(c["all_files"]) == set(BIG) for c in seen))
+check("parts: every file is shown whole", {f["path"]: f["text"].encode() for c in seen for f in c["files"]} == BIG)
+check("parts: manifest and hooks in each", all({".claude-plugin/plugin.json", "hooks/h.sh"} <= {f["path"] for f in c["files"]} for c in seen))
+count = {n: sum(n == f["path"] for c in seen for f in c["files"]) for n in BIG}
+check("parts: the rest once", all(count[n] == 1 for n in BIG if n not in (".claude-plugin/plugin.json", "hooks/h.sh")), str(count))
+check("parts: none too large", all(sum(len(f["text"]) for f in c["files"]) <= 1_000_000 for c in seen))
+check("parts: the model is told", "reviewed in parts" in sent["system"] and "reviewed in parts" not in review(ONE)[1]["system"])
+check("parts: token per request", review(BIG)[0].returncode == 0 and sum(p == "/v1/oauth/token" for p, _, _ in Api.requests) == 5)
+Api.sequence = [message(json.dumps(GOOD)), message(json.dumps({**GOOD, "passes": False, "violations": "bad", "may_make_external_network_calls": True}))] + [message(json.dumps(GOOD))] * 3
+run, sent = review(BIG)
+out = json.loads(run.stdout)
+check("parts: one failing part fails the plugin", out["passes"] is False and out["violations"] == "[part 2] bad" and out["may_make_external_network_calls"] is True, run.stdout)
+for n in range(5):
+    Api.sequence = [message(json.dumps(GOOD))] * n + [message("x")]
+    refused(f"parts: no verdict in part {n + 1}", review(BIG)[0], f"part {n + 1} of 5: the model's answer")
+run, sent = review(BIG, statuses=[200, 400])
+refused("parts: an error in a later part", run, "part 2 of 5: /v1/messages answered HTTP 400")
+refused("too many parts", review({f"{i}.md": b"x" * 900_000 for i in range(41)})[0], "more than 40 parts")
+check("nothing sent with too many parts", not Api.requests)
+check("parts: summary once", json.loads(review(BIG)[0].stdout)["summary"].count("[part ") == 1)
+with open(os.path.join(os.path.dirname(REVIEW), "scan.sh"), encoding="utf-8") as f:
+    scan_sh = f.read()
+with open(REVIEW, encoding="utf-8") as f:
+    limit = int(f.read().split("\nMAX_PARTS = ")[1].split()[0])
+check("scan.sh waits for all parts", f"+ 30) * {limit + 1} + 60" in scan_sh)
+run, sent = review({**BIG, "src/hooks/use.js": b"u", "x/hooks/hooks.json": b"{}", "x/hooks/r.sh": b"r"})
+count = {n: sum(n == f["path"] for c in parts() for f in c["files"]) for n in ("src/hooks/use.js", "x/hooks/hooks.json", "x/hooks/r.sh")}
+check("parts: only the plugin's own hooks are in each", list(count.values()) == [1, 5, 5], str(count))
+refused("too much in every part", review({"hooks/a.sh": b"x" * 300_001, "b.md": b"x" * 1_400_000})[0], "too much to review in parts")
+run, sent = review({"a.md": b"x" * 1_400_000, "hooks/a.sh": b"y" * 50_000})
+check("one request while it fits", run.returncode == 0 and len(parts()) == 1 and "part" not in parts()[0], run.stderr)
 refused("no such folder", review(ONE, subdir="nope")[0])
 refused("file as folder", review(ONE, subdir="a.md")[0], "not a folder")
 
@@ -216,6 +281,19 @@ refused("redirect", run, "HTTP 302")
 check("no redirect followed", all(p != "/elsewhere" for p, _, _ in Api.requests))
 run, sent = review(ONE, statuses=[529])
 check("retry", run.returncode == 0, run.stderr)
+Api.after = "7"
+started = time.monotonic()
+run, sent = review(ONE, statuses=[429])
+check("retry-after is waited for", run.returncode == 0 and time.monotonic() - started >= 7, run.stderr)
+Api.after = "3000"
+run, sent = review(ONE, statuses=[429])
+refused("retry-after past the time limit", run, "HTTP 429")
+Api.after, Api.slow = None, True
+started = time.monotonic()
+run, sent = review(ONE, env={"SCAN_TIMEOUT_SECS": "1"})
+refused("a slow answer is ended", run, "timed out")
+check("a slow answer is ended in time", time.monotonic() - started < 10)
+Api.slow = False
 refused("no key", review(ONE, env={"ANTHROPIC_FEDERATION_RULE_ID": ""})[0])
 
 # scan.sh, with git sent to a local repository

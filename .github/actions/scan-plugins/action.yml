@@ -2,7 +2,7 @@ name: Scan Plugins
 description: >
   Claude-based policy/safety scan of changed external marketplace entries.
   Fetches each changed entry at its pinned SHA, sends its files to Claude with
-  policy/prompt.md in one request without tools, and reports verdicts as inline annotations and a step
+  policy/prompt.md without tools (in parts when they do not fit one request), and reports verdicts as inline annotations and a step
   summary. Non-blocking by default (warnings); set fail-on-findings to make
   policy violations, and entries that could not be reviewed, fail the job. Bot-free: needs only Anthropic API auth —
   either an ANTHROPIC_API_KEY secret or Workload Identity Federation inputs
@@ -75,7 +75,7 @@ inputs:
     description: Claude model that reviews each plugin
     default: claude-opus-4-8
   scan-timeout-secs:
-    description: Per-plugin timeout for the Claude scan
+    description: Timeout for each request of the Claude scan. A large plugin takes several.
     default: "300"
 
 outputs:

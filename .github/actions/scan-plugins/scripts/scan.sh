@@ -152,9 +152,10 @@ while IFS= read -r ext; do
   fi
 
   mask_identity_token
-  # One request, and the model has no tools: see review.py. </dev/null: the
+  # The model has no tools: see review.py, which gives each request
+  # SCAN_TIMEOUT_SECS and makes at most 40 (MAX_PARTS). </dev/null: the
   # loop's targets come in on stdin.
-  raw="$(timeout -k 10 "$((SCAN_TIMEOUT_SECS + 60))" python3 -I "$ACTION_PATH/scripts/review.py" \
+  raw="$(timeout -k 10 "$(((SCAN_TIMEOUT_SECS + 30) * 41 + 60))" python3 -I "$ACTION_PATH/scripts/review.py" \
            "$dest" "$sha" "$subdir" "$PROMPT_FILE" \
            </dev/null 2>"$workroot/review-stderr.log")" && rc=0 || rc=$?
   # The token file may have been refreshed while the review ran; mask the
