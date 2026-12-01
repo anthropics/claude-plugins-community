@@ -83,14 +83,21 @@ them goes into `violations`.
 2. For each target: fetch the pinned SHA into an isolated temp dir (same
    SSRF allowlist, quoting, and `--` discipline as `validate-plugins`).
    Nothing is checked out for the review: the files are read from git objects.
-3. Send the policy prompt and all the plugin's files to Claude in **one request
-   with no tools** ([`scripts/review.py`](scripts/review.py)). The model sees
-   only that request: it can't read the runner, run anything or use the network.
+3. Send the policy prompt and all the plugin's files to Claude with **no tools**,
+   in one request if there are at most 1.5 MB of text
+   ([`scripts/review.py`](scripts/review.py)). The model sees only the request: it
+   can't read the runner, run anything or use the network.
+   A larger plugin is sent in up to 40 parts of at most 1 MB: every file is in at
+   least one, the list of files and the manifests, hooks and MCP configuration at
+   their usual paths are in all of them, and the plugin passes only if every part
+   does. Each part is judged by
+   itself, so a problem that shows only in two files of different parts can be
+   missed. Zip archives of at most 4 KB are shown as hex.
    Images, fonts and documents are listed without their content. A plugin is not
    reviewed (see 4) if it has any other file that isn't text, a submodule, a Git
    LFS file or other git filter, a symlink that doesn't lead straight to one of
-   its own files, names that differ only in case, over 1.5 MB of text or over
-   5,000 files. The consumer's
+   its own files, names that differ only in case, one file with too
+   much text for a part, more than 40 parts or over 5,000 files. The consumer's
    `policy-prompt` should come from a trusted ref, not from the change under
    review.
 4. Parse the JSON verdict, redact credential-shaped strings from it, and emit
@@ -153,7 +160,7 @@ jobs:
 | `policy-prompt` | bundled `policy/prompt.md` | override with a repo-local file |
 | `allowed-hosts` | `github.com gitlab.com bitbucket.org` | SSRF allowlist |
 | `model` | `claude-opus-4-8` | model that reviews each plugin |
-| `scan-timeout-secs` | `300` | per-plugin timeout |
+| `scan-timeout-secs` | `300` | timeout for each request; a large plugin takes several |
 
 ## Outputs
 
