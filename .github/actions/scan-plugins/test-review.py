@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Tests for scripts/review.py and scripts/scan.sh against a fake API. No network."""
 
+import hashlib
 import http.server
 import json
 import os
@@ -154,15 +155,23 @@ run, sent = review({"a\"]}\n{.md": b'"}]}'})
 check("names and text stay inside JSON", list(shown(sent).values()) == [{"path": "a\"]}\n{.md", "text": '"}]}'}])
 run, sent = review({"i.png": b"\x89PNG\r\n\x1a\n\x00", "a.md": b"x"})
 check("image is listed", set(shown(sent)["i.png"]) == {"path", "not_shown"})
+for name, data in {"t.dat": b"\x00\x01", "d.json.gz": b"\x1f\x8b\x08\x00", "b.png": b"\x00\x01", "a.bin": bytes(range(1, 256))}.items():
+    run, sent = review({name: data})
+    item = {"path": name, "not_shown": {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}}
+    check("not text is listed: " + name, run.returncode == 0 and shown(sent)[name] == item, run.stderr)
 run, sent = review({"i.png": b"#!/bin/sh\n"})
 check("text under an image's name is shown", shown(sent)["i.png"]["text"] == "#!/bin/sh\n")
 run, sent = review({"d/a.md": b"x", "b.md": b"y"}, links=[("l", "d/a.md"), ("m", "d"), ("d/up", "../b.md"), ("n", "./l")])
 check("symlinks inside", shown(sent)["l"] == {"path": "l", "symlink": "d/a.md"} and len(shown(sent)) == 6, run.stderr)
 
 # what stops the review
-for name, data in {"a.so": b"\x7fELF\x00", "a.wasm": b"\x00asm", "a.sh": b"x\x00", "b.png": b"\x00\x01", "noext": b"\x00"}.items():
+for name, data in {"a.sh": b"x\x00", "skills/s/SKILL.MD": b"x\x00", "hooks/hooks.json": b"{}\x00", "a.py": "x".encode("utf-16"), "hooks/run": b"x\x00", "SKILL.md. ": b"x\x00"}.items():
     run, sent = review({name: data})
-    refused("binary " + name, run, "not text")
+    refused("hidden text " + name, run, "should be text")
+    check("nothing sent for " + name, not Api.requests)
+for name in ("foo.abi3.so", "__pycache__/foo.cpython-312.pyc", "a.wasm", "A.DLL"):
+    run, sent = review({name: b"\x00x"})
+    refused("compiled " + name, run, "compiled code")
     check("nothing sent for " + name, not Api.requests)
 links = {
     "absolute": ("l", "/proc/self/environ"),
@@ -187,9 +196,9 @@ run, sent = review({"p/a.md": b"x", "q/.gitattributes": b"* filter=x", ".gitattr
 check("filter elsewhere", run.returncode == 0, run.stderr)
 refused("case", review({"A/x": b"x", "a/y": b"y"})[0], "only in case")
 refused("executable image", review({"t.gif": b"GIF89a=1;\n\x00"}, mode="100755")[0], "executable")
-refused("binary without NUL", review({"a": bytes(range(1, 256))})[0], "not text")
-run, sent = review({"::error::\nx\u202e": b"\x00"})
-refused("hostile name in the reason", run, "::error::?x?")
+refused("executable program", review({"a.bin": b"\x7fELF\x00"}, mode="100755")[0], "executable")
+run, sent = review({"::error::\nx\u202e.md": b"\x00"})
+refused("hostile name in the reason", run, "::error::?x?.md")
 run, sent = review({"a.txt": b"x" * 1_500_001})
 refused("one file too large", run, "too much text for one review")
 check("nothing sent when too large", not Api.requests)
@@ -198,8 +207,9 @@ check("nothing sent when too large", not Api.requests)
 ZIP = b"PK\x03\x04\x00\x01"
 run, sent = review({"z.zip": ZIP})
 check("small zip is shown", run.returncode == 0 and shown(sent)["z.zip"] == {"path": "z.zip", "hex": ZIP.hex()}, run.stderr)
-refused("larger zip", review({"z.zip": ZIP + b"\x00" * 4_096})[0], "not text")
-refused("zip by name only", review({"z.zip": b"\x7fELF\x00"})[0], "not text")
+for name, data in {"larger zip": ZIP + b"\x00" * 4_096, "zip by name only": b"\x7fELF\x00"}.items():
+    run, sent = review({"z.zip": data})
+    check(name + " is listed", run.returncode == 0 and set(shown(sent)["z.zip"]) == {"path", "not_shown"}, run.stderr)
 refused("executable zip", review({"z.zip": ZIP}, mode="100755")[0], "executable")
 
 # parts
@@ -336,7 +346,7 @@ check("scan: pass", run.returncode == 0 and out["result"] == "pass" and json.loa
 run, out = scan(ONE, message(json.dumps({**GOOD, "passes": False, "violations": "a\n::error::b"})))
 check("scan: violation", run.returncode == 1 and out["result"] == "fail" and json.loads(out["failed"]) == ["p"], run.stdout)
 check("scan: no command from the model", "\n::error::b" not in run.stdout)
-for name, args in {"no verdict": (ONE, message("x")), "binary": ({"a": b"\x00"}, message(json.dumps(GOOD)))}.items():
+for name, args in {"no verdict": (ONE, message("x")), "hidden text": ({"a.md": b"\x00"}, message(json.dumps(GOOD)))}.items():
     run, out = scan(*args)
     check("scan: not assessed fails, " + name, run.returncode == 1 and out["result"] == "fail" and json.loads(out["scanned"]) == [], run.stdout)
     run, out = scan(*args, fail="false")
