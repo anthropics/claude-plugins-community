@@ -1,5 +1,8 @@
 # Claude Plugins — Community
 
+> [!WARNING]
+> **This repository is deprecated.** It will be archived and then deleted. Find plugins at [claude.ai/plugins](https://claude.ai/plugins) instead. Plugins you installed from this marketplace may stop loading, so please install them again from there.
+
 Community-contributed plugins for [Claude Cowork](https://claude.com/product/cowork) and [Claude Code](https://claude.com/product/claude-code).
 
 ## What this repo is
