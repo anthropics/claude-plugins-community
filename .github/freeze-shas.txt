@@ -18,7 +18,6 @@ akii-seo-ai-search-optimizer
 autocode
 axint
 bitfab
-canadian-regulatory-compliance
 casemgr-channel
 chaingpt-developer-kit
 claude-code-hermit
@@ -53,9 +52,7 @@ productivity-pro
 releases
 sfagent-tools
 spec-to-code
-strands-sdk
 swift-focusengine-pro
 thumbgate
-tmux-cc-state
 wicked-garden
 writ

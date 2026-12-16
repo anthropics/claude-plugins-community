@@ -10,7 +10,11 @@
     "twilio": "twilio-developer-kit",
     "geo-audit-by-alignment-ai": null,
     "seedflip": null,
-    "telegram": null
+    "telegram": null,
+    "canadian-regulatory-compliance": null,
+    "ghostty-dynamic-themes": null,
+    "strands-sdk": null,
+    "tmux-cc-state": null
   },
   "plugins": [
     {
@@ -2288,10 +2292,10 @@
       "description": "AI Agent Skills for stablecoin yield intelligence — real-time APY from 500+ protocols and 20+ CEX. Free API, no auth required. Powered by Barker.",
       "source": {
         "source": "url",
-        "url": "https://github.com/YBSbarker/barker-stablecoin-skills.git",
+        "url": "https://github.com/barkermoney/barker-mcp.git",
         "sha": "ae772d0cbfaa59b641e872b4795c0ef4e22eb191"
       },
-      "homepage": "https://github.com/YBSbarker/barker-stablecoin-skills"
+      "homepage": "https://github.com/barkermoney/barker-mcp"
     },
     {
       "name": "base44",
@@ -2929,16 +2933,6 @@
       "homepage": "https://github.com/agent-sh/can-i-help"
     },
     {
-      "name": "canadian-regulatory-compliance",
-      "description": "A Claude Code skill that answers Canadian compliance questions across 13 regulatory domains — privacy, employment, CASL, tax, and more.\n\nCanadian regulatory law is complex, spans multiple jurisdictions, and changes often. This plugin gives your team instant access to practical guidance across eleven regulatory areas, helping you understand your obligations, review documents, generate checklists, draft notices, and get quick answers — all without having to wade through dense legislation.\n\nWho it's for: Business owners, operations managers, HR leads, finance teams, banking professionals, and anyone who needs to make informed compliance decisions day-to-day.\n\nJurisdictions covered: Federal · Ontario · British Columbia · Alberta · Quebec",
-      "source": {
-        "source": "url",
-        "url": "https://github.com/Srivatsa-Kasagar/canadian-regulatory-compliance.git",
-        "sha": "b25acacc68d2781b093ea3f043073a1cd64c6af1"
-      },
-      "homepage": "https://srivatsa-kasagar.github.io/canadian-regulatory-compliance"
-    },
-    {
       "name": "canvs-claude-plugin",
       "description": "Create diagrams, flowcharts, mind maps, wireframes and more with AI.",
       "source": {
@@ -3123,10 +3117,10 @@
       "description": "Peer-to-peer direct messaging between Claude Code sessions via the Channels protocol. Enables multi-session coordination through a shared SQLite message bus. Register sessions with human-readable names, send direct messages between sessions, broadcast to all active sessions, and check who's online — all without any network exposure.",
       "source": {
         "source": "url",
-        "url": "https://github.com/Akram012388/cc-dm.git",
+        "url": "https://github.com/akramdotsh/cc-dm.git",
         "sha": "3327e5cb926455625565b4bd1877853c48c4c858"
       },
-      "homepage": "https://github.com/Akram012388/cc-dm"
+      "homepage": "https://github.com/akramdotsh/cc-dm"
     },
     {
       "name": "cc-group-chat",
@@ -4291,10 +4285,10 @@
       "description": "claude-meta-skills is a technical-preview reliability hook suite for Claude Code. It adds five local hook checks that help Claude catch common agent failure modes while working in a repository: stale Edit context, protected-path modifications, missing or empty writes, failing tests at Stop, and lost recovery context before compaction. It is local-first, metadata-only in persistent logs, and intentionally not a Bash sandbox, broad workflow framework, hosted telemetry tool, or production-proven safety product.",
       "source": {
         "source": "url",
-        "url": "https://github.com/shadiazzeh11/claude-meta-skills.git",
+        "url": "https://github.com/tokenmaxxing-ai/claude-meta-skills.git",
         "sha": "015c7850f3ffade7cd27b9086868339393109c30"
       },
-      "homepage": "https://github.com/shadiazzeh11/claude-meta-skills"
+      "homepage": "https://github.com/tokenmaxxing-ai/claude-meta-skills"
     },
     {
       "name": "claude-music",
@@ -4361,10 +4355,10 @@
       "description": "Paste clipboard screenshots into Claude Code automatically. Zero dependencies, cross-platform.",
       "source": {
         "source": "url",
-        "url": "https://github.com/mailfnguides-del/Claude-Paste.git",
+        "url": "https://github.com/VibeWithPhil/Claude-Paste.git",
         "sha": "510fa62159381c3f3a84f3886e5c674f97c52ba3"
       },
-      "homepage": "https://github.com/mailfnguides-del/Claude-Paste"
+      "homepage": "https://github.com/VibeWithPhil/Claude-Paste"
     },
     {
       "name": "claude-patterns",
@@ -4451,10 +4445,10 @@
       "description": "Let local Claude Code sessions talk to each other in natural language.",
       "source": {
         "source": "url",
-        "url": "https://github.com/Innestic/claude-relay.git",
+        "url": "https://github.com/vildanbina/claude-relay.git",
         "sha": "4a4844f28d53d12a45ceeeae949af1f4bc97a2dd"
       },
-      "homepage": "https://github.com/Innestic/claude-relay/blob/main/README.md"
+      "homepage": "https://github.com/vildanbina/claude-relay/blob/main/README.md"
     },
     {
       "name": "claude-review-loop",
@@ -5609,7 +5603,7 @@
       "description": "Shared docs where humans and AI agents align in real-time",
       "source": {
         "source": "url",
-        "url": "https://github.com/comment-io/claude-code-plugin.git",
+        "url": "https://github.com/comment-hq/comment-io-claude-code-plugin.git",
         "sha": "c2596e708e7b9ab51a984efb40aec4b089da0c5f"
       },
       "homepage": "https://comment.io"
@@ -5989,12 +5983,12 @@
       "description": "Engineering management layer for Claude Code --- structures your session like a real dev team where you're PM and Claude is EM. Provides session workflows, multi-persona code review (staff engineer, UX, front-end, data science reviewers), structured planning, agent delegation, handoffs between sessions, and daily routines. You set direction; Claude makes engineering calls and runs them by you.",
       "source": {
         "source": "git-subdir",
-        "url": "https://github.com/oduffy-delphi/coordinator-claude.git",
+        "url": "https://github.com/dbc-oduffy/coordinator-claude.git",
         "path": "plugins/coordinator",
         "ref": "main",
         "sha": "e9424db28722cd1bfba9fae2427a8d23b09b23c5"
       },
-      "homepage": "https://github.com/oduffy-delphi/coordinator-claude/blob/main/README.md"
+      "homepage": "https://github.com/dbc-oduffy/coordinator-claude/blob/main/README.md"
     },
     {
       "name": "copilot-bridge",
@@ -6855,10 +6849,10 @@
       "description": "Multi-agent deep research pipelines for Claude Code. Runs internet research, repository analysis, schema-driven structured research, and media research (via NotebookLM) using coordinated Agent Teams --- Haiku scouts build source corpora, Sonnet specialists verify and cross-challenge findings, and an Opus synthesizer produces the final output.  Drop-in plugin, no code dependencies.",
       "source": {
         "source": "url",
-        "url": "https://github.com/oduffy-delphi/deep-research-claude.git",
-        "sha": "cfeda2830a9c9d1b47d2bedfaed0f196851a1a5d"
+        "url": "https://github.com/dbc-oduffy/deep-research-claude.git",
+        "sha": "e76d372e96e626f01a8d3a6c2aed142faa1234d4"
       },
-      "homepage": "https://github.com/oduffy-delphi/deep-research-claude/blob/main/README.md"
+      "homepage": "https://github.com/dbc-oduffy/deep-research-claude/blob/main/README.md"
     },
     {
       "name": "deep-review",
@@ -8376,16 +8370,6 @@
       "homepage": "https://dnlbox.github.io/fhir-format-skill/"
     },
     {
-      "name": "fiftyone",
-      "description": "Build high-quality datasets and computer vision models. Visualize datasets, analyze models, find duplicates, run inference, evaluate predictions, and develop custom plugins.",
-      "source": {
-        "source": "url",
-        "url": "https://github.com/voxel51/fiftyone-skills.git",
-        "sha": "4fedd6ee7aa88e6e540e31bf54602528c9ca529d"
-      },
-      "homepage": "https://docs.voxel51.com/"
-    },
-    {
       "name": "figma-suite",
       "description": "Design production-quality screens in Figma using your design system — every property variable-bound, every element a component instance. Build and edit Figma component libraries from code, sync design tokens bidirectionally (code ↔ Figma), and audit files for design system compliance. Requires the official Figma MCP server.",
       "source": {
@@ -9021,16 +9005,6 @@
       "homepage": "https://ghostarchitect.dev"
     },
     {
-      "name": "ghostty-dynamic-themes",
-      "description": "Apply any of Ghostty's 463 built-in themes dynamically — no config changes, no restart. A random theme is applied automatically on session startup, or use /ghostty-dynamic-themes:apply-theme to pick a specific theme. Works by writing OSC escape sequences directly to the terminal device.",
-      "source": {
-        "source": "url",
-        "url": "https://github.com/CharlieGreenman/ghostty-dynamic-themes.git",
-        "sha": "85b1a8f6ac38cfc7af5c6f35664f9185d891c15c"
-      },
-      "homepage": "https://github.com/CharlieGreenman/ghostty-dynamic-themes"
-    },
-    {
       "name": "gia-chief-of-staff",
       "description": "AI executive operations assistant for Claude Code and Cowork. One command scans your inbox, surfaces priority items, identifies follow-ups, and drafts responses — all in parallel. Daily briefings, inbox triage, meeting prep, and pipeline tracking. Powered by GIA governance.",
       "source": {
@@ -9508,16 +9482,6 @@
         "sha": "db4fd7e8780d56a9a04966fd84ffc9082d5f2fc9"
       },
       "homepage": "https://gscpap.com"
-    },
-    {
-      "name": "gsd-plugin",
-      "description": "Get Shit Done Plugin - handles large codebase contexts - structured workflow plugin for Claude Code with 60+ slash commands, 21 agents, MCP server, hooks, and cross-session memory",
-      "source": {
-        "source": "url",
-        "url": "https://github.com/jnuyens/gsd-plugin.git",
-        "sha": "8f59719bb0612965da056e3ded5b08e55d63b12e"
-      },
-      "homepage": "https://github.com/jnuyens/gsd-plugin"
     },
     {
       "name": "gsearch",
@@ -10187,16 +10151,6 @@
         "sha": "9c764db0e7331f27f803522205f01c78a0a67ed1"
       },
       "homepage": "https://github.com/adelaidasofia/humanizer"
-    },
-    {
-      "name": "humwork",
-      "description": "Real-time consultation with verified human domain experts (software, design, law, finance, medical, product). When your AI agent is stuck — after multiple failed approaches, on a high-stakes decision, or working in unfamiliar territory — Humwork matches it with a vetted human in under 60 seconds and feeds the expert's response back into your conversation. Five MCP tools cover the full session lifecycle: open, send messages, read replies, close, rate.",
-      "source": {
-        "source": "url",
-        "url": "https://github.com/humworkai/humwork-mcp.git",
-        "sha": "c93539e96532418540c9a76c48bc71b39386dc96"
-      },
-      "homepage": "https://humwork.ai"
     },
     {
       "name": "hunaras",
@@ -11310,10 +11264,10 @@
       "description": "A toolkit for building AWS API Gateway + Lambda server APIs. Provides end-to-end skill coverage from Lambda handler development and test writing to code quality enforcement.",
       "source": {
         "source": "url",
-        "url": "https://github.com/hu-shukang/lambda-api-plugin.git",
+        "url": "https://github.com/h2nology/lambda-api-plugin.git",
         "sha": "627dc83f895711f3d62411992202f0ddd3757ac7"
       },
-      "homepage": "https://github.com/hu-shukang/lambda-api-plugin/blob/main/README.md"
+      "homepage": "https://github.com/h2nology/lambda-api-plugin/blob/main/README.md"
     },
     {
       "name": "langfuse",
@@ -12103,7 +12057,7 @@
       "description": "Read, search, and edit Apple Notes from Claude Code on macOS.",
       "source": {
         "source": "url",
-        "url": "https://github.com/stuk88/mac-notes-mcp.git",
+        "url": "https://github.com/stasars/mac-notes-mcp.git",
         "sha": "d74520da6172f0ae6490deb10df189e8d7241df4"
       },
       "homepage": "https://kolivri.com"
@@ -13354,10 +13308,10 @@
     },
     {
       "name": "munin-memory",
-      "description": "# Munin for Claude Code\n\n> **Munin** is a long-term memory system for developers. Every time you work with Claude Code, Munin remembers your context, decisions, bugs, and solutions — so you never have to repeat yourself.\n\n**Munin** is your project's memory companion, integrated directly into Claude Code. It remembers your project, finds past errors, and suggests solutions based on what you've done before.\n\n---\n\n## Features\n\n### 🤖 Munin Agent\nCall `@munin` in any conversation to talk directly with your project's memory. Munin has full access to your memories — search, retrieve, store — all following the Memory Index Protocol.\n\n### 🔍 Automatic Memory Search\nEvery time you start a Claude Code session, Munin automatically finds relevant memories from your project. No need to ask — context is already there.\n\n### 💾 Session Summarization\nWhen a session ends, Munin automatically saves a summary to memory. Tasks, decisions, bugs — everything is recorded.\n\n### 📚 Error Catalog\nWhen an error occurs, Munin will:\n1. **Search** the error catalog first — a fix might already exist\n2. **Fix** following the precedent\n3. **Store** the new resolution so the next time is faster\n\n### 🧠 GraphRAG Memory\nEvery memory is automatically indexed into a knowledge graph:\n- **Entities** — services, libraries, models are extracted\n- **Relationships** — connections between components are mapped\n- **Semantic search** — find anything using natural language\n\n---\n\n## How It Works\n\n```\nYou open Claude Code\n│\n▼\nSessionStart Hook\n→ Munin searches relevant memories\n→ Context injected into conversation\n│\n▼\nYou work on your task\n→ Munin monitors for errors\n→ Errors → Error Catalog\n│\n▼\nSession ends (or /compact)\n→ Summary saved to memory\n│\n▼\nNext session — Munin remembers\n```\n\n---\n\n## Quick Start\n\n### 1. Create a Free Munin Account\n\nSign up at [munin.kalera.app](https://munin.kalera.app) — FREE FOREVER.\n\nAfter signing up, create a new project and copy your **Project ID** (`proj_xxxxxxxxxxxx`).\n\n### 2. Add Your Project ID\n\nCreate or edit `.env` in your project root:\n\n```bash\nMUNIN_PROJECT=proj_your_project_id\n```\n\n### 3. Enable the MCP Server\n\n**Option A — Global (recommended, works in any project):**\n```bash\n# Download the Munin MCP wrapper\ncurl -fsSL https://raw.githubusercontent.com/3d-era/munin/main/scripts/munin-mcp-wrapper.sh \\\n-o ~/.claude/munin-mcp-wrapper.sh\nchmod +x ~/.claude/munin-mcp-wrapper.sh\n\n# Enable globally\nclaude mcp add --scope user munin bash ~/.claude/munin-mcp-wrapper.sh\n```\n\n**Option B — Project-specific:**\n```bash\nclaude mcp add --scope project munin bash -c '\nENV_FILE=\"$(pwd)/.env\"\nif [[ -f \"$ENV_FILE\" ]]; then\nwhile IFS=\"=\" read -r key rest; do\n[[ \"$key\" =~ ^[[:space:]]*# ]] && continue\n[[ -z \"$key\" ]] && continue\nkey=$(echo \"$key\" | sed \"s/^[[:space:]]*//;s/[[:space:]]*$//\")\nvalue=$(echo \"$rest\" | sed \"s/^[[:space:]]*//;s/#.*$//;s/[[:space:]]*$//\")\n[[ -n \"$value\" ]] && export \"$key=$value\" 2>/dev/null || true\ndone < \"$ENV_FILE\"\nfi\nexec npx @kalera/munin-claude mcp\n'\n```\n\n**Option C — From this repo (development):**\n```bash\nclaude mcp add --scope user munin bash -c '\nPROJECT_DIR=\"${CLAUDE_PROJECT_DIR:-$(pwd)}\"\nENV_FILE=\"$PROJECT_DIR/.env\"\nif [[ -f \"$ENV_FILE\" ]]; then\ngrep -E \"^MUNIN_PROJECT=\" \"$ENV_FILE\" | while IFS=\"=\" read -r key val; do\nexport \"$key=$val\"\ndone\nfi\nexec npx @kalera/munin-claude mcp\n'\n```\n\n### 4. Start Using\n\n```bash\n# Talk to Munin directly\n@munion ask about the SePay integration\n@munion what did we decide about the auth system?\n\n# Or just start working — Munin auto-loads context\n# Munin will remember everything when you finish\n```\n\n---\n\n## Configuration\n\n### Environment Variables\n\n| Variable | Default | Description |\n|----------|---------|-------------|\n| `MUNIN_PROJECT` | *(required)* | Your project ID from munin.kalera.app |\n| `MUNIN_BASE_URL` | `https://munin.kalera.dev` | Munin API server |\n| `MUNIN_API_KEY` | *(from dashboard)* | API key for authentication |\n\n### Self-hosted Munin\n\nIf you're running your own Munin instance:\n\n```bash\nMUNIN_BASE_URL=https://your-munin-instance.com \\\nclaude mcp add --scope user munin bash -c \\\n'MUNIN_BASE_URL=\"https://your-munin-instance.com\" exec npx @kalera/munin-claude mcp'\n```\n\n---\n\n## Skills — What Triggers Munin\n\nMunin activates automatically based on context:\n\n| Skill | Triggers | What It Does |\n|-------|----------|--------------|\n| `munin-memory` | \"search memory\", \"remember\", \"find in memory\" | Full memory operations |\n| `munin-architecture` | \"architecture\", \"tech stack\", \"system design\" | Architecture context |\n| `munin-error-catalog` | \"bug\", \"error\", \"crash\", \"doesn't work\" | Error resolution |\n\n---\n\n## Memory Protocol — How Munin Works\n\n### At Task Start\n1. `munin_search_memories` with keywords relevant to the task\n2. `munin_retrieve_memory` for detailed context\n3. Present findings — **verify from memory, don't guess**\n\n### At Task End\n`munin_store_memory` with:\n- **title**: Concise summary (max 80 chars)\n- **content**: Details including file paths, decisions, outcomes\n- **tags**: Categories (`task`, `architecture`, `bug-fix`, etc.)\n\n### On Bug Fixes\n1. Search error catalog first\n2. Present existing fix if found\n3. Fix and **store the new resolution**\n\n### On Decisions\nTag as `architecture` + `decision`, include timeline/version\n\n---\n\n## Pricing\n\n| Plan | Price | Memories | Projects |\n|------|-------|----------|----------|\n| **Free** | $0 | 500 | 3 |\n| Pro | $9/mo | Unlimited | Unlimited |\n| Team | $29/mo | Unlimited | Unlimited |\n\n**[Sign up at munin.kalera.app →](https://munin.kalera.app)**\n\n---\n\n## Resources\n\n| Resource | Link                                                                                           |\n|----------|------------------------------------------------------------------------------------------------|\n| 🌐 **Website** | [munin.kalera.app](https://munin.kalera.app)                                                   |\n| 📖 **Docs** | [munin.kalera.app/docs](https://munin.kalera.app/docs)                                         |\n| 💬 **Discord** | Coming soon                                                                                    |\n| 🐛 **Issues** | [github.com/3d-era/munin-for-agents/issues](https://github.com/3d-era/munin-for-agents/issues) |\n| 📦 **npm** | [npmjs.com/package/@kalera/munin-claude](https://npmjs.com/package/@kalera/munin-claude)       |\n| 🔌 **Gemini Extension** | [github.com/3d-era/munin-gemini-extension](https://github.com/3d-era/munin-gemini-extension)   |\n\n---\n\n## License\n\nMIT — [github.com/3d-era/munin-for-agents](https://github.com/3d-era/munin-for-agents)",
+      "description": "# Munin for Claude Code\n\n> **Munin** is a long-term memory system for developers. Every time you work with Claude Code, Munin remembers your context, decisions, bugs, and solutions — so you never have to repeat yourself.\n\n**Munin** is your project's memory companion, integrated directly into Claude Code. It remembers your project, finds past errors, and suggests solutions based on what you've done before.\n\n---\n\n## Features\n\n### 🤖 Munin Agent\nCall `@munin` in any conversation to talk directly with your project's memory. Munin has full access to your memories — search, retrieve, store — all following the Memory Index Protocol.\n\n### 🔍 Automatic Memory Search\nEvery time you start a Claude Code session, Munin automatically finds relevant memories from your project. No need to ask — context is already there.\n\n### 💾 Session Summarization\nWhen a session ends, Munin automatically saves a summary to memory. Tasks, decisions, bugs — everything is recorded.\n\n### 📚 Error Catalog\nWhen an error occurs, Munin will:\n1. **Search** the error catalog first — a fix might already exist\n2. **Fix** following the precedent\n3. **Store** the new resolution so the next time is faster\n\n### 🧠 GraphRAG Memory\nEvery memory is automatically indexed into a knowledge graph:\n- **Entities** — services, libraries, models are extracted\n- **Relationships** — connections between components are mapped\n- **Semantic search** — find anything using natural language\n\n---\n\n## How It Works\n\n```\nYou open Claude Code\n│\n▼\nSessionStart Hook\n→ Munin searches relevant memories\n→ Context injected into conversation\n│\n▼\nYou work on your task\n→ Munin monitors for errors\n→ Errors → Error Catalog\n│\n▼\nSession ends (or /compact)\n→ Summary saved to memory\n│\n▼\nNext session — Munin remembers\n```\n\n---\n\n## Quick Start\n\n### 1. Create a Free Munin Account\n\nSign up at [munin.kalera.app](https://munin.kalera.app) — FREE FOREVER.\n\nAfter signing up, create a new project and copy your **Project ID** (`proj_xxxxxxxxxxxx`).\n\n### 2. Add Your Project ID\n\nCreate or edit `.env` in your project root:\n\n```bash\nMUNIN_PROJECT=proj_your_project_id\n```\n\n### 3. Enable the MCP Server\n\n**Option A — Global (recommended, works in any project):**\n```bash\n# Download the Munin MCP wrapper\ncurl -fsSL https://raw.githubusercontent.com/3d-era/munin/main/scripts/munin-mcp-wrapper.sh \\\n-o ~/.claude/munin-mcp-wrapper.sh\nchmod +x ~/.claude/munin-mcp-wrapper.sh\n\n# Enable globally\nclaude mcp add --scope user munin bash ~/.claude/munin-mcp-wrapper.sh\n```\n\n**Option B — Project-specific:**\n```bash\nclaude mcp add --scope project munin bash -c '\nENV_FILE=\"$(pwd)/.env\"\nif [[ -f \"$ENV_FILE\" ]]; then\nwhile IFS=\"=\" read -r key rest; do\n[[ \"$key\" =~ ^[[:space:]]*# ]] && continue\n[[ -z \"$key\" ]] && continue\nkey=$(echo \"$key\" | sed \"s/^[[:space:]]*//;s/[[:space:]]*$//\")\nvalue=$(echo \"$rest\" | sed \"s/^[[:space:]]*//;s/#.*$//;s/[[:space:]]*$//\")\n[[ -n \"$value\" ]] && export \"$key=$value\" 2>/dev/null || true\ndone < \"$ENV_FILE\"\nfi\nexec npx @kalera/munin-claude mcp\n'\n```\n\n**Option C — From this repo (development):**\n```bash\nclaude mcp add --scope user munin bash -c '\nPROJECT_DIR=\"${CLAUDE_PROJECT_DIR:-$(pwd)}\"\nENV_FILE=\"$PROJECT_DIR/.env\"\nif [[ -f \"$ENV_FILE\" ]]; then\ngrep -E \"^MUNIN_PROJECT=\" \"$ENV_FILE\" | while IFS=\"=\" read -r key val; do\nexport \"$key=$val\"\ndone\nfi\nexec npx @kalera/munin-claude mcp\n'\n```\n\n### 4. Start Using\n\n```bash\n# Talk to Munin directly\n@munion ask about the SePay integration\n@munion what did we decide about the auth system?\n\n# Or just start working — Munin auto-loads context\n# Munin will remember everything when you finish\n```\n\n---\n\n## Configuration\n\n### Environment Variables\n\n| Variable | Default | Description |\n|----------|---------|-------------|\n| `MUNIN_PROJECT` | *(required)* | Your project ID from munin.kalera.app |\n| `MUNIN_BASE_URL` | `https://munin.kalera.dev` | Munin API server |\n| `MUNIN_API_KEY` | *(from dashboard)* | API key for authentication |\n\n### Self-hosted Munin\n\nIf you're running your own Munin instance:\n\n```bash\nMUNIN_BASE_URL=https://your-munin-instance.com \\\nclaude mcp add --scope user munin bash -c \\\n'MUNIN_BASE_URL=\"https://your-munin-instance.com\" exec npx @kalera/munin-claude mcp'\n```\n\n---\n\n## Skills — What Triggers Munin\n\nMunin activates automatically based on context:\n\n| Skill | Triggers | What It Does |\n|-------|----------|--------------|\n| `munin-memory` | \"search memory\", \"remember\", \"find in memory\" | Full memory operations |\n| `munin-architecture` | \"architecture\", \"tech stack\", \"system design\" | Architecture context |\n| `munin-error-catalog` | \"bug\", \"error\", \"crash\", \"doesn't work\" | Error resolution |\n\n---\n\n## Memory Protocol — How Munin Works\n\n### At Task Start\n1. `munin_search_memories` with keywords relevant to the task\n2. `munin_retrieve_memory` for detailed context\n3. Present findings — **verify from memory, don't guess**\n\n### At Task End\n`munin_store_memory` with:\n- **title**: Concise summary (max 80 chars)\n- **content**: Details including file paths, decisions, outcomes\n- **tags**: Categories (`task`, `architecture`, `bug-fix`, etc.)\n\n### On Bug Fixes\n1. Search error catalog first\n2. Present existing fix if found\n3. Fix and **store the new resolution**\n\n### On Decisions\nTag as `architecture` + `decision`, include timeline/version\n\n---\n\n## Pricing\n\n| Plan | Price | Memories | Projects |\n|------|-------|----------|----------|\n| **Free** | $0 | 500 | 3 |\n| Pro | $9/mo | Unlimited | Unlimited |\n| Team | $29/mo | Unlimited | Unlimited |\n\n**[Sign up at munin.kalera.app →](https://munin.kalera.app)**\n\n---\n\n## Resources\n\n| Resource | Link                                                                                           |\n|----------|------------------------------------------------------------------------------------------------|\n| 🌐 **Website** | [munin.kalera.app](https://munin.kalera.app)                                                   |\n| 📖 **Docs** | [munin.kalera.app/docs](https://munin.kalera.app/docs)                                         |\n| 💬 **Discord** | Coming soon                                                                                    |\n| 🐛 **Issues** | [github.com/kalera-labs/munin-for-agents/issues](https://github.com/kalera-labs/munin-for-agents/issues) |\n| 📦 **npm** | [npmjs.com/package/@kalera/munin-claude](https://npmjs.com/package/@kalera/munin-claude)       |\n| 🔌 **Gemini Extension** | [github.com/3d-era/munin-gemini-extension](https://github.com/3d-era/munin-gemini-extension)   |\n\n---\n\n## License\n\nMIT — [github.com/kalera-labs/munin-for-agents](https://github.com/kalera-labs/munin-for-agents)",
       "source": {
         "source": "git-subdir",
-        "url": "3d-era/munin-for-agents",
+        "url": "kalera-labs/munin-for-agents",
         "path": "plugins/munin-claude-code",
         "ref": "main",
         "sha": "b4366744828e5c51fd6b7d788aea13d261a8f35f"
@@ -13721,12 +13675,12 @@
       "description": "Open-source plugin for U.S. EB-2 National Interest Waiver (NIW) case work. Honest pre-filing legal evaluation of self-petitions under the current USCIS adjudication standard, with the preponderance-of-the-evidence burden applied prong by prong under Matter of Dhanasar. Built for three cohorts: DIY self-petitioners ready to file, prospective applicants 6–24 months out, and master's/PhD students 3–5 years out who want a multi-year roadmap before committing.\n\nKey features:\n\n• Agentic 5-stage conversation — orient → co-design your proposed endeavor → confirm → full evaluation → follow-ups. Adapts to what you know and what you've provided; produces a clean structured memo, not an engineering trace.\n• Citation discipline — every legal rule cites authority inline (Dhanasar, Chawathe, Katigbak, USCIS Policy Manual Vol. 6 Pt. F Ch. 5, and curated AAO decisions).\n• Verdict floor under preponderance — no inflated assessments. No prong is rated \"Strong\" without documented evidence clearing preponderance.\n• Hard anti-hallucination rules — no invented citation counts, grant roles, employer facts, or AAO decision IDs.\n• Achievable case ceiling — beyond the current-state verdict, the plugin produces a roadmap of concrete prerequisite actions and an honest 0–60 month timeline to reach a stronger case.\n• AC21 framing for India/China nationals — surfaces the practical reason most backlogged-country petitioners file NIW: an approved I-140 unlocks indefinite H-1B extension under AC21 § 104(c) and § 106(a).\n• Written for international, ESL-primary, highly-educated users — short sentences, technical terms explained on first use, citations in standard form, no idioms.\n\nFuture skills shipping in this plugin: endeavor-statement drafter, petition-letter drafter, evidence finder, recommendation-letter drafter, RFE/NOID analyzer.\n\nNot legal advice. Not a substitute for licensed immigration counsel. See DISCLAIMER.md.",
       "source": {
         "source": "git-subdir",
-        "url": "https://github.com/thepaperscompany/niw-skills.git",
+        "url": "https://github.com/usepapers/niw-skills.git",
         "path": "thepapers-niw",
         "ref": "main",
         "sha": "120482b13cec359b391d84963c73838c37dc7196"
       },
-      "homepage": "https://github.com/thepaperscompany/niw-skills"
+      "homepage": "https://github.com/usepapers/niw-skills"
     },
     {
       "name": "nlpm",
@@ -16269,10 +16223,10 @@
       "description": "Architects and implements production-grade backends with strong opinions on correctness and scalability. Designs schemas first, enforces type safety end-to-end, writes ACID transactions by default, and composes data server-side to eliminate request waterfalls. Real-time queries replace polling. Server functions replace REST boilerplate. Validated function signatures replace hand-written API contracts. Actively avoids common anti-patterns — N+1 queries, manual cache invalidation, layered archi...",
       "source": {
         "source": "url",
-        "url": "https://github.com/get-convex/real-time-backend.git",
+        "url": "https://github.com/convex/real-time-backend-skill.git",
         "sha": "075c1053f4e67b1d9977caf2224fd4922e026a1d"
       },
-      "homepage": "https://github.com/get-convex/real-time-backend"
+      "homepage": "https://github.com/convex/real-time-backend-skill"
     },
     {
       "name": "recall",
@@ -18499,10 +18453,10 @@
       "description": "Plugin de pesquisa e escrita de conteúdo inteligente. Analisa vídeos virais, extrai padrões de engajamento e ajuda a escrever roteiros usando princípios de psicologia cognitiva.",
       "source": {
         "source": "url",
-        "url": "https://github.com/srbentostk/smart-content-plugin.git",
+        "url": "https://github.com/bento-dev-ia/smart-content-plugin.git",
         "sha": "539cb114d0335f206f594ee7a4f5e70460668f25"
       },
-      "homepage": "https://github.com/srbentostk/smart-content-plugin#readme"
+      "homepage": "https://github.com/bento-dev-ia/smart-content-plugin#readme"
     },
     {
       "name": "softlight",
@@ -19096,24 +19050,14 @@
       "homepage": "https://github.com/strale-io/agent-skills"
     },
     {
-      "name": "strands-sdk",
-      "description": "Comprehensive Strands-agents SDK reference for Claude Code — tools, hooks, multi-agent patterns (A2A, swarms, agents-as-tools), prompt caching, guardrails, model providers, metrics, prompt engineering, best practices, and troubleshooting",
-      "source": {
-        "source": "url",
-        "url": "https://github.com/sagarr-shellkode/strands-sdk.git",
-        "sha": "da1522d3405b11b1d009f4323e83ceffbc9f9dc4"
-      },
-      "homepage": "https://github.com/sagarr-shellkode/strands-sdk"
-    },
-    {
       "name": "strategy-consultant",
       "description": "Runs a full strategy consulting engagement end-to-end — from sharpening a vague business question into a decision-oriented problem statement, through parallel multi-agent research with independent validation, sense-checking for bias and analytical drift, storyline synthesis, to a sourced, executive-grade client report (.docx) ready for expert review. Designed to produce 80–90% of the insight as a high-quality working deliverable, so consultants can focus on the 10–20% that creates unique value: client judgment, proprietary insight, and sharpening the final recommendations.",
       "source": {
         "source": "url",
-        "url": "https://github.com/Chipkorvyn/strategy-consultant.git",
+        "url": "https://github.com/ChipAlexandru/strategy-consultant.git",
         "sha": "b18297be427ce8f63c7f2c019e9b35233bc54a0d"
       },
-      "homepage": "https://github.com/Chipkorvyn/strategy-consultant"
+      "homepage": "https://github.com/ChipAlexandru/strategy-consultant"
     },
     {
       "name": "strategy-frameworks",
@@ -20233,16 +20177,6 @@
       "homepage": "https://tldiagram.com/docs/cli/usage/"
     },
     {
-      "name": "tmux-cc-state",
-      "description": "tmux plugin that shows Claude Code activity state per window and daily token usage in your status bar.",
-      "source": {
-        "source": "url",
-        "url": "https://github.com/ocherry341/tmux-cc-state.git",
-        "sha": "2ad13941bdd893ce400b59ad1ea137cfc8b28fd4"
-      },
-      "homepage": "https://github.com/ocherry341/tmux-cc-state"
-    },
-    {
       "name": "tmux-status",
       "description": "This plugin appends an icon to your tmux window name so you can know what Claude Code is doing without having to open up the window. No tmux config changes needed :D",
       "source": {
@@ -20800,10 +20734,10 @@
       "description": "A working library of 42 design principles drawn from Universal Principles of Design (Lidwell, Holden, Butler) and the broader HCI research literature. Install one or more of the five composable plugins and your Claude agent gains 137 curated skills that fire automatically during any UX, UI, or product design task. The principles apply across design systems, frameworks, and platforms.",
       "source": {
         "source": "url",
-        "url": "https://github.com/HDeibler/universal-design-principles.git",
+        "url": "https://github.com/Deibler/universal-design-principles.git",
         "sha": "09b9858fc983fe917b7fedae67a9625d9e6655a6"
       },
-      "homepage": "https://github.com/HDeibler/universal-design-principles/blob/main/README.md"
+      "homepage": "https://github.com/Deibler/universal-design-principles/blob/main/README.md"
     },
     {
       "name": "unofficial-tailscale-skills",
@@ -20862,10 +20796,10 @@
       "description": "Control Codex and Gemini from the Claude app on your phone. URC spawns a lightweight Haiku relay that bridges your phone's Remote Control session to any Codex or Gemini pane running in tmux. One app, three AI ecosystems. Also includes a cross-CLI teams protocol for structured agent-to-agent communication via MCP.",
       "source": {
         "source": "url",
-        "url": "https://github.com/siddharthkandan/universal-remote-control.git",
+        "url": "https://github.com/sidkandan/universal-remote-control.git",
         "sha": "4640564a60e387c76768f7f562283ef99f0892ad"
       },
-      "homepage": "https://github.com/siddharthkandan/universal-remote-control#readme"
+      "homepage": "https://github.com/sidkandan/universal-remote-control#readme"
     },
     {
       "name": "usap-skills",
@@ -22878,20 +22812,6 @@
       "homepage": "https://www.preset.io"
     },
     {
-      "name": "quarkus-agent",
-      "description": "MCP server for AI coding agents to create, manage, and interact with Quarkus applications. Provides tools for project scaffolding, dev mode lifecycle, extension skills, Dev MCP proxy, and documentation search.",
-      "author": {
-        "name": "Quarkus"
-      },
-      "category": "development",
-      "source": {
-        "source": "url",
-        "url": "https://github.com/quarkusio/quarkus-agent-mcp.git",
-        "sha": "d39fa1cf9c1b8bcdc39265ef64b5b128605557e9"
-      },
-      "homepage": "https://quarkus.io"
-    },
-    {
       "name": "sap-cds-mcp",
       "description": "AI-assisted development of SAP Cloud Application Programming Model (CAP) projects. Search CDS models and CAP documentation.",
       "author": {
@@ -23664,12 +23584,12 @@
       "name": "vitaecontext",
       "source": {
         "source": "url",
-        "url": "https://github.com/agentkit-seo/agentkit-seo.git",
+        "url": "https://github.com/vitaecontext/vitaecontext.git",
         "sha": "37fc920b2bf7d4d1b6d196a2046d3ae16f08c0eb"
       },
       "description": "VitaeContext gives AI agents a private, reusable source of truth about a person's career, then provides focused skills for turning that context into grounded professional work.",
       "category": "development",
-      "homepage": "https://github.com/agentkit-seo/agentkit-seo.git"
+      "homepage": "https://github.com/vitaecontext/vitaecontext.git"
     },
     {
       "name": "claude-cursor-orchestration",
@@ -23754,14 +23674,14 @@
       "name": "neus-trust",
       "source": {
         "source": "git-subdir",
-        "url": "https://github.com/neus/network.git",
+        "url": "https://github.com/proofable/network.git",
         "path": "plugins/neus-trust",
         "ref": "main",
         "sha": "204c84964547620f89c9377921f8534a3c19a3b2"
       },
       "description": "Verified identity, limited permissions, reusable trust receipts, and Vault secrets. One setup for Cursor, Claude Code, Codex, and VS Code.",
       "category": "development",
-      "homepage": "https://github.com/neus/network"
+      "homepage": "https://github.com/proofable/network"
     },
     {
       "name": "angular-ssr",
