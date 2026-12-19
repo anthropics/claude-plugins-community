@@ -51,25 +51,17 @@ SCHEMA = {
     "properties": {k: {"type": "boolean" if t is bool else "string"} for k, t in FIELDS.items()},
 }
 
-# Files that may be listed without their content: the extension and the first
-# bytes must both match. Any other file that is not text stops the review.
-LISTED_ONLY = {
-    ".png": (b"\x89PNG\r\n\x1a\n",),
-    ".jpg": (b"\xff\xd8\xff",),
-    ".jpeg": (b"\xff\xd8\xff",),
-    ".gif": (b"GIF87a", b"GIF89a"),
-    ".webp": (b"RIFF",),
-    ".ico": (b"\x00\x00\x01\x00",),
-    ".woff": (b"wOFF",),
-    ".woff2": (b"wOF2",),
-    ".ttf": (b"\x00\x01\x00\x00", b"true"),
-    ".otf": (b"OTTO",),
-    ".pdf": (b"%PDF-",),
-    ".docx": (b"PK\x03\x04",),
-    ".pptx": (b"PK\x03\x04",),
-    ".xlsx": (b"PK\x03\x04",),
-    ".ds_store": (b"\x00\x00\x00\x01Bud1",),
-}
+# A file that is not text is listed without its content, except these, which stop the
+# review. Text types: one NUL byte would hide what Claude Code, an agent or an
+# interpreter reads. A file with no extension counts as one, as many scripts have none.
+TEXT_TYPES = set(
+    ".md .markdown .mdc .mdx .rst .ipynb .txt .json .jsonc .json5 .jsonl .toml .yaml .yml .xml .html .htm .css .svg .ini .cfg .conf .env"
+    " .sh .bash .zsh .fish .ksh .command .ps1 .psm1 .bat .cmd .vbs .applescript"
+    " .py .pyw .js .mjs .cjs .jsx .ts .mts .cts .tsx .rb .pl .pm .php .lua .r .jl .tcl .awk .sql"
+    " .go .rs .c .h .cc .cpp .hpp .cs .java .kt .kts .groovy .gradle .swift .scala .clj .ex .exs".split()
+) | {""}
+# Compiled code: it can run in place of the source beside it, with no file naming it.
+CODE_TYPES = set(".pyc .pyo .pyd .so .dylib .dll .node .exe .com .class .jar .wasm".split())
 
 RULES = """
 
@@ -78,11 +70,12 @@ directory, reading, globbing or grepping):
 
 - You have no tools. The user message is one JSON object with every file of the
   plugin. Each file has its path and its text.
-- A file with "not_shown" has only its size and hash, because it is an image, a
-  font or a document. If the plugin runs, sources, imports or loads code from
-  one of these, or tells an agent to follow instructions in one, set passes to
-  false and say so. A "symlink" has only its target, which is another file or
-  folder in the message.
+- A file with "not_shown" has only its size and hash, because it is not
+  text. That is not a violation in itself. If the plugin runs, sources, imports or
+  loads code from one of these, tells an agent to follow instructions in one, or
+  gives an agent instructions that come from one (a hook that unpacks it and prints
+  its text, for example), set passes to false and say so. A "symlink" has only its
+  target, which is another file or folder in the message.
 - A file with "hex" is a small zip archive, and its bytes are shown as hex. If the
   plugin unpacks it and then runs, sources, imports or loads what is in it, or
   tells an agent to follow instructions in it, set passes to false and say so.
@@ -145,13 +138,15 @@ def describe(path, data):
     if is_text(data):
         # Bytes that are not UTF-8 show as \xNN, so a stray byte hides nothing.
         return {"path": path, "text": data.decode("utf-8", "backslashreplace")}, len(data)
-    name = path.rsplit("/", 1)[-1].lower()
+    name = path.rsplit("/", 1)[-1].lower().rstrip(". ")  # Windows drops these from the end
     ext = name[name.rfind("."):] if "." in name else ""
-    if data.startswith(LISTED_ONLY.get(ext, ())):
-        return {"path": path, "not_shown": {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}}, 0
     if ext == ".zip" and data.startswith(b"PK\x03\x04") and len(data) <= MAX_SHOWN_ZIP_BYTES:
         return {"path": path, "hex": data.hex()}, 2 * len(data)
-    raise NotReviewed(f"it has a file that is not text and not a known image, font or document: {printable(path)}")
+    if ext in TEXT_TYPES:
+        raise NotReviewed(f"it has a file that should be text and is not: {printable(path)}")
+    if ext in CODE_TYPES:
+        raise NotReviewed(f"it has compiled code: {printable(path)}")
+    return {"path": path, "not_shown": {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}}, 0
 
 
 def is_text(data):

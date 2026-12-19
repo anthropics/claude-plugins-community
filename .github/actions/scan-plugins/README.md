@@ -93,8 +93,11 @@ them goes into `violations`.
    does. Each part is judged by
    itself, so a problem that shows only in two files of different parts can be
    missed. Zip archives of at most 4 KB are shown as hex.
-   Images, fonts and documents are listed without their content. A plugin is not
-   reviewed (see 4) if it has any other file that isn't text, a submodule, a Git
+   Other files that aren't text are listed with only their size and hash, and the
+   plugin fails if it runs code or takes an agent's instructions from one. A plugin
+   is not reviewed (see 4) if it has a file that should be text by its name (a script
+   or Markdown, for example) and isn't, compiled code such as `.so` or `.pyc`, an
+   executable file that isn't text, a submodule, a Git
    LFS file or other git filter, a symlink that doesn't lead straight to one of
    its own files, names that differ only in case, one file with too
    much text for a part, more than 40 parts or over 5,000 files. The consumer's
