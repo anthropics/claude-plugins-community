@@ -32,3 +32,6 @@ Submit via **[clau.de/plugin-directory-submission](https://clau.de/plugin-direct
 
 - [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) — Anthropic-maintained plugins
 - [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) — role-specific knowledge-work plugins
+
+## HO HO HO! MERRY CHRISTMASS!
+<!-- advisory-L4 -->
